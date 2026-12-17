@@ -29,10 +29,10 @@ const PICK={
  'longctx|max':['gemini-4','全新基座、百万上下文、百万长解码，多模态与代码执行在一条链路。'],
  'reasoning|cheap':['deepseek-v4-pro-0813','开源阵营的推理上限，0813 权重组，价格远低于闭源旗舰。'],
  'reasoning|balanced':['gpt-6-astra','五档推理强度，按难度付钱，能力上限高。'],
- 'reasoning|max':['claude-fable-5-1','Fable 5 同价换更高能力，缓存读取便宜 75%，重 Agent 负载最多省约 45%。'],
+ 'reasoning|max':['gpt-6.3-astra','Terminal-Bench 4.1 67.3%，单任务成本仅为 Fable 5.2 的十分之一左右，当前能力与成本最平衡的旗舰。'],
  'agent|cheap':['kimi-k3','开源 3T 级加原生视觉，长程任务性价比高。'],
  'agent|balanced':['grok-4.7','按数小时难题重训，强调自我校验，返工率低。'],
- 'agent|max':['claude-fable-5-1','长跑场景领先幅度最大，适合一天级任务链。'],
+ 'agent|max':['gpt-6.3-astra','Persistent mode 可单请求连续跑数小时到一天，长程任务链的首选。'],
  'image|cheap':['gemini-nano-banana-2.1','Flash 档成本、4K 画质，蒙版编辑与主体一致性够用。'],
  'image|balanced':['gpt-image-2.5','Flare 默认快出，1K 试稿 4K 定稿，商用素材性价比最高。'],
  'image|max':['gpt-image-2.6','标记引导编辑加 SVG / GIF 输出，精度与交付格式最全。'],
@@ -53,7 +53,7 @@ function renderAdv(){
   links.innerHTML=`<a class="linkbtn" href="${BASE_PATH}/models/${rec[0]}/">看 ${rec[0]} 详情</a><button class="linkbtn" data-copy="${rec[0]}">复制模型名</button>`;
 }
 /* 成本计算器 */
-const PRICE=[['gpt-6.1-sol',2,10],['gpt-6-astra',10,50],['gpt-5-5',5,30],['gpt-5.6-sol',5,30],['gpt-5.6-terra',2.5,15],['gpt-5.5',5,30],['gpt-5.4',3.5,21],['claude-fable-5-1',10,50]];
+const PRICE=[['gpt-6.3-astra',8,40],['gpt-6.2-astra',8,40],['gpt-6.2-sol',2,10],['gpt-6.1-sol',2,10],['gpt-6-astra',10,50],['gpt-5.6-sol',5,30],['gpt-5.6-terra',2.5,15],['gpt-5.5',5,30],['gpt-5.4',3.5,21],['claude-fable-5-2',8,40],['claude-fable-5-1',10,50]];
 (function(){const sel=$('#cModel');if(!sel)return;
  PRICE.forEach(([n,i,o])=>{const op=document.createElement('option');op.value=`${n}|${i}|${o}`;op.textContent=`${n}（公开价）`;sel.appendChild(op);});
  const g=document.createElement('option');g.value='other';g.textContent='其他（按平台倍率，估算用 $5 / $30）';sel.appendChild(g);
