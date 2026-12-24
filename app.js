@@ -22,14 +22,14 @@ $$('[data-filter="kind"] .chip').forEach(c=>c.addEventListener('click',()=>{
 /* 选型 */
 const PICK={
  'coding|cheap':['glm-5.3-flash','原生多模态加编程能力，单价低，做前端原型和日常改代码够用。'],
- 'coding|balanced':['claude-sonnet-5-5','Terminal-Bench 4.0 到 70.6%，速度与成本的平衡点，日常编码 Agent 的主力。'],
- 'coding|max':['claude-opus-5-5','百万上下文加长程自主执行，成本比 Opus 5 低约 40%。'],
+ 'coding|balanced':['claude-sonnet-5-6','FrontierCode 2.0 52.1% 超过上一代 Opus 5.5，$2 / $10，日常编码 Agent 的性价比之选。'],
+ 'coding|max':['claude-opus-5-6','FrontierCode 2.0 57.6%、Terminal-Bench 4.1 73.0%，$4 / $20，长程自主编码的首选。'],
  'longctx|cheap':['deepseek-v4','百万上下文是官方默认，稀疏注意力把长文档成本压得很低。'],
  'longctx|balanced':['gemini-3.8-flash','DeepSWE v1.1 73.7%，effort 可调，长任务不用上旗舰价。'],
  'longctx|max':['gemini-4','全新基座、百万上下文、百万长解码，多模态与代码执行在一条链路。'],
  'reasoning|cheap':['deepseek-v4-pro-0813','开源阵营的推理上限，0813 权重组，价格远低于闭源旗舰。'],
  'reasoning|balanced':['gpt-6-astra','五档推理强度，按难度付钱，能力上限高。'],
- 'reasoning|max':['gpt-6.3-astra','Terminal-Bench 4.1 67.3%，单任务成本仅为 Fable 5.2 的十分之一左右，当前能力与成本最平衡的旗舰。'],
+ 'reasoning|max':['claude-opus-5-6','AA 智能指数 v5.1 65 登顶，Harvey LAB 2.0 2219，价格只有 Fable 5.2 的一半。'],
  'agent|cheap':['kimi-k3','开源 3T 级加原生视觉，长程任务性价比高。'],
  'agent|balanced':['grok-4.7','按数小时难题重训，强调自我校验，返工率低。'],
  'agent|max':['gpt-6.3-astra','Persistent mode 可单请求连续跑数小时到一天，长程任务链的首选。'],
@@ -53,7 +53,7 @@ function renderAdv(){
   links.innerHTML=`<a class="linkbtn" href="${BASE_PATH}/models/${rec[0]}/">看 ${rec[0]} 详情</a><button class="linkbtn" data-copy="${rec[0]}">复制模型名</button>`;
 }
 /* 成本计算器 */
-const PRICE=[['gpt-6.3-astra',8,40],['gpt-6.2-astra',8,40],['gpt-6.2-sol',2,10],['gpt-6.1-sol',2,10],['gpt-6-astra',10,50],['gpt-5.6-sol',5,30],['gpt-5.6-terra',2.5,15],['gpt-5.5',5,30],['gpt-5.4',3.5,21],['claude-fable-5-2',8,40],['claude-fable-5-1',10,50]];
+const PRICE=[['claude-opus-5-6',4,20],['claude-sonnet-5-6',2,10],['gpt-6.3-astra',8,40],['gpt-6.2-astra',8,40],['gpt-6.2-sol',2,10],['gpt-6.1-sol',2,10],['gpt-6-astra',10,50],['gpt-5.6-sol',5,30],['gpt-5.6-terra',2.5,15],['gpt-5.5',5,30],['gpt-5.4',3.5,21],['claude-fable-5-2',8,40],['claude-fable-5-1',10,50]];
 (function(){const sel=$('#cModel');if(!sel)return;
  PRICE.forEach(([n,i,o])=>{const op=document.createElement('option');op.value=`${n}|${i}|${o}`;op.textContent=`${n}（公开价）`;sel.appendChild(op);});
  const g=document.createElement('option');g.value='other';g.textContent='其他（按平台倍率，估算用 $5 / $30）';sel.appendChild(g);
