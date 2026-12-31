@@ -91,7 +91,8 @@ def main():
     if not urls:
         print("没有需要提交的 URL")
         return
-    key_location = f"https://{HOST}{SITE_PREFIX}{key}.txt"
+    # IndexNow 要求密钥文件位于 host 根目录（由 catrouter-net.github.io 仓库托管）
+    key_location = f"https://{HOST}/{key}.txt"
     payload = {"host": HOST, "key": key, "keyLocation": key_location, "urlList": urls}
     print(f"IndexNow: {len(urls)} URLs -> {', '.join(ENDPOINTS)}")
     print(f"keyLocation: {key_location}")
