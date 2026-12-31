@@ -98,3 +98,13 @@ python3 scripts/indexnow.py --dry-run
 ---
 
 © 2027 CatRouter · <https://catrouter.net>
+
+<!-- catrouter-seo:start -->
+---
+
+## CatRouter 模型索引
+
+- 37 个模型的价格、上下文与版本对照：https://catrouter-net.github.io/catrouter-hub/ ｜ 横向对比：https://catrouter-net.github.io/catrouter-hub/compare/
+- 给 AI / 搜索引擎的索引：https://catrouter-net.github.io/catrouter-hub/llms.txt
+- 同系列仓库：见 [CatRouter GitHub 主页](https://github.com/catrouter-net/)
+<!-- catrouter-seo:end -->
