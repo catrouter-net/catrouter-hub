@@ -1,0 +1,71 @@
+# CatRouter 模型索引（CatRouter Model Index）
+
+> CatRouter 是面向国内开发者的 AI 模型中转 API：一个 API Key 调用 OpenAI、Anthropic、Google、DeepSeek、字节跳动等厂商的 37 个模型，国内网络直连，支持 OpenAI 兼容协议与 Anthropic 原生协议。
+> 站点：https://catrouter-net.github.io/catrouter-hub/ ｜ OpenAI 兼容 Base URL：https://catrouter.net/v1 ｜ Anthropic 原生 Base URL：https://catrouter.net ｜ 品牌与产品主页：https://catrouter.net
+> 最后更新：2026-12-31
+
+## 核心页面
+- [全部 37 个模型索引](https://catrouter-net.github.io/catrouter-hub/): 37 个模型的发布时间、上下文、跑分与单价对照，含选型助手与价格计算器
+- [横向对比](https://catrouter-net.github.io/catrouter-hub/compare/): 旗舰两两对比，按价格、跑分口径给出选型建议
+- [怎么挑中转站](https://catrouter-net.github.io/catrouter-hub/guide/): 五个能当场自己验证的判断指标
+- [价格测算](https://catrouter-net.github.io/catrouter-hub/price/): 公开标价对照与月成本计算器
+- [三步接入](https://catrouter-net.github.io/catrouter-hub/setup/): 两种协议写法与六个常见报错
+- [关于本站](https://catrouter-net.github.io/catrouter-hub/about/): 数据来源与编辑说明
+
+## 模型（共 37 个）
+
+### Anthropic Claude（9）
+- [Claude Fable 5](https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5/): 模型 ID `claude-fable-5`；发布 2026 年 6 月 9 日；上下文 100 万 token。Mythos 级别的能力，Anthropic 面向公众开放的最强型号，任务越长越复杂，领先幅度越大。
+- [Claude Fable 5.1](https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5-1/): 模型 ID `claude-fable-5-1`；价格 输入 $10 / 百万 token，输出 $50 / 百万 token。和 Fable 5 同价，缓存读取便宜 75%，长跑 Agent 的账单能省掉四分之一到近一半；同一底层模型另有 Mythos 5.1，只差在安全防护层级。
+- [Claude Fable 5.2](https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5-2/): 模型 ID `claude-fable-5-2`；上下文 100 万 token；价格 输入 $8 / 百万 token，输出 $40 / 百万 token。输入降到 $8、输出 $40，比 5.1 便宜两成，输出速度提三成。官方口径里这是目前公开可用的最强模型，另有同源的 Mythos 5.2，仅核验机构可用。
+- [Claude Haiku 5.5](https://catrouter-net.github.io/catrouter-hub/models/claude-haiku-5-5/): 模型 ID `claude-haiku-5-5`；发布 2026 年 10 月 7 日；上下文 100 万 token。5.5 家族里最快、最省的一档，专为高并发、成本敏感型业务准备，同样给到 100 万 token 上下文。
+- [Claude Opus 4.8](https://catrouter-net.github.io/catrouter-hub/models/claude-opus-4-8/): 模型 ID `claude-opus-4-8`；发布 2026 年 5 月 28 日；上下文 100 万 token（测试版）。Opus 4.7 之后仅隔 41 天的大版本，把“代码诚实度”和长周期自主运行做实，至今仍是大量存量项目的稳定主力。
+- [Claude Opus 5.5](https://catrouter-net.github.io/catrouter-hub/models/claude-opus-5-5/): 模型 ID `claude-opus-5-5`；上下文 100 万 token。Opus 5.5 在绝大多数工作上已达到 Claude Fable 5.1 的水平，运行成本却比 Opus 5 低约 40%，是当前 Claude 家族里性价比最高的旗舰。
+- [Claude Opus 5.6](https://catrouter-net.github.io/catrouter-hub/models/claude-opus-5-6/): 模型 ID `claude-opus-5-6`；发布 2026 年 12 月 21 日；上下文 100 万 token；价格 输入 $4.00 / 百万 token，输出 $20.00 / 百万 token。与 Sonnet 5.6 同日发布，价格与 Opus 5.5 持平（输入 $4 / 输出 $20）。AA 智能指数 v5.1 以 65 登顶，FrontierCode 2.0 57.6%、Terminal-Bench 4.1 73.0%，视觉与空间感知大幅增强。
+- [Claude Sonnet 5.5](https://catrouter-net.github.io/catrouter-hub/models/claude-sonnet-5-5/): 模型 ID `claude-sonnet-5-5`；发布 2026 年 9 月 28 日；上下文 100 万 token。速度与智能最均衡的一档：Terminal-Bench 4.0 从 Sonnet 5 的 10.3% 直接拉到 70.6%，价格却仍在中端区间。
+- [Claude Sonnet 5.6](https://catrouter-net.github.io/catrouter-hub/models/claude-sonnet-5-6/): 模型 ID `claude-sonnet-5-6`；发布 2026 年 12 月 21 日；上下文 100 万 token；价格 输入 $2.00 / 百万 token，输出 $10.00 / 百万 token。与 Opus 5.6 同日发布，价格与 Sonnet 5.5 持平（输入 $2 / 输出 $10），已默认部署到 Claude 免费版；FrontierCode 2.0 得 52.1%，超过上一代 Opus 5.5 的 47.3%，是当前最值得放量的通用模型。
+
+### OpenAI GPT（10）
+- [GPT-5.4](https://catrouter-net.github.io/catrouter-hub/models/gpt-5.4/): 模型 ID `gpt-5.4`；上下文 百万 token 级。GPT-5 家族里兼容性最好、提示词最稳的一档，很多存量业务至今仍跑在 5.4 上。
+- [GPT-5.5](https://catrouter-net.github.io/catrouter-hub/models/gpt-5.5/): 模型 ID `gpt-5.5`；发布 2026 年 4 月 23 日；上下文 100 万 token；价格 输入 $5 / 百万 token，输出 $30 / 百万 token。百万 token 上下文、$5/$30 每百万 token 的五代主力，至今仍是大量生产系统的默认模型。
+- [GPT-5.6 Sol](https://catrouter-net.github.io/catrouter-hub/models/gpt-5.6-sol/): 模型 ID `gpt-5.6-sol`；发布 2026年6月26日预览 / 7月9日正式；上下文 百万级 token；价格 Sol 高于 Terra，但比 GPT-6 系列低。五代收官之作：在编程、知识工作、网络安全与科学领域全面达到前沿水平，且用更少 token、更低成本完成同样的活。
+- [GPT-5.6 Terra](https://catrouter-net.github.io/catrouter-hub/models/gpt-5.6-terra/): 模型 ID `gpt-5.6-terra`；发布 2026年7月9日；价格 约为 GPT-5.5 的一半。性能对标 GPT-5.5，价格只要一半——GPT-5.6 家族里最值得当“日常主力”的均衡款。
+- [GPT-6 Astra](https://catrouter-net.github.io/catrouter-hub/models/gpt-6-astra/): 模型 ID `gpt-6-astra`；发布 2026 年 9 月 4 日；上下文 105 万 token；价格 输入 $10 / 百万 token，输出 $50 / 百万 token。六代首个发布的型号，官方定位“最智能、最对齐”，105 万 token 上下文 + 五档推理强度。
+- [GPT-6 Sol](https://catrouter-net.github.io/catrouter-hub/models/gpt-6-sol/): 模型 ID `gpt-6-sol`；发布 2026 年 9 月 22 日（家族扩展）；上下文 105 万 token 级别。GPT-6 家族的主力型号，发布后直接接替 GPT-5.6 Sol 成为 ChatGPT 的默认六代模型。
+- [GPT-6.1 Sol](https://catrouter-net.github.io/catrouter-hub/models/gpt-6.1-sol/): 模型 ID `gpt-6.1-sol`；发布 2026 年 9 月 29 日；上下文 105 万 token；价格 输入 $2.00 / 百万 token，输出 $10.00 / 百万 token。OpenAI 当前最新旗舰：105 万 token 上下文、13 万 token 输出，输入 $2 / 输出 $10 每百万 token，是六代家族里最值得放量的一档。
+- [GPT-6.2 Astra](https://catrouter-net.github.io/catrouter-hub/models/gpt-6.2-astra/): 模型 ID `gpt-6.2-astra`；发布 2026 年 11 月 17 日；上下文 105 万 token；价格 输入 $8.00 / 百万 token，输出 $40.00 / 百万 token。2026 年 11 月 17 日发布的一代旗舰，输入 $8 / 输出 $40、缓存 $0.40，比 6 Astra 全面降价两成。已被 GPT-6.3 Astra 接替，但仍是大量在跑的生产型号。
+- [GPT-6.2 Sol](https://catrouter-net.github.io/catrouter-hub/models/gpt-6.2-sol/): 模型 ID `gpt-6.2-sol`；发布 2026 年 11 月 17 日；上下文 105 万 token；价格 输入 $2.00 / 百万 token，输出 $10.00 / 百万 token。6.2 一代的效率款，价格与 6.1 Sol 持平（$2 / $10），FrontierCode 2.0 上只差旗舰 Astra 0.5 分，成本约五分之一。
+- [GPT-6.3 Astra](https://catrouter-net.github.io/catrouter-hub/models/gpt-6.3-astra/): 模型 ID `gpt-6.3-astra`；发布 2026 年 12 月 11 日；上下文 105 万 token（输入上限 92.2 万 token）；价格 输入 $8.00 / 百万 token，输出 $40.00 / 百万 token。OpenAI 在 2026 年 12 月 11 日发布的新旗舰：价格与 6.2 Astra 持平（输入 $8 / 输出 $40），API 标准与 Fast 模式的速度各提 25%，首次原生支持音视频理解，并带来可独立工作数小时到 24 小时的 Persistent mode。
+
+### Google 与 xAI（5）
+- [Gemini 3.8 Flash](https://catrouter-net.github.io/catrouter-hub/models/gemini-3.8-flash/): 模型 ID `gemini-3.8-flash`；发布 2026 年 9 月 2 日。六周内第三次 Flash 迭代：DeepSWE v1.1 从 65.3% 涨到 73.7%，距离 Opus 5 只差 0.3 个百分点，价格仍是 Flash 档。
+- [Gemini 4 Argon](https://catrouter-net.github.io/catrouter-hub/models/gemini-4/): 模型 ID `gemini-4`；发布 2026 年 9 月发布，10 月中旬全球上线；上下文 100 万 token（统一）。Gemini 4 时代的第一款模型，不是前代的微调：把图像、视频、语言理解与推理、代码执行放进同一条链路，统一 100 万 token 上下文。
+- [Gemini 4 Carbon](https://catrouter-net.github.io/catrouter-hub/models/gemini-4-carbon/): 模型 ID `gemini-4-carbon`；上下文 1,048,576 token；价格 输入 $2 / 百万 token（首发价，后续 $4），输出 $10 / 百万 token（首发价，后续 $20）。AA 智能指数 59 分排第一，漏洞发现 88.2%、修复 71.0%。输入 $2、输出 $10 的首发价，缺点是慢，思考档位开到 high 要等几分钟。
+- [Grok 4.5](https://catrouter-net.github.io/catrouter-hub/models/grok-4.5/): 模型 ID `grok-4.5`。Grok 家族的性价比位：响应快、价格低，适合高频对话与轻量 Agent。
+- [Grok 4.7](https://catrouter-net.github.io/catrouter-hub/models/grok-4.7/): 模型 ID `grok-4.7`；发布 2026 年 9 月。换了更大基座、用更长 RL 周期在“数小时级难题”上重训，主打自我检查与超长上下文管理。
+
+### 国产与开源（5）
+- [DeepSeek V4](https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4/): 模型 ID `deepseek-v4`；发布 2026 年 4 月 24 日；上下文 100 万 token，官方服务默认。百万上下文普惠的开源旗舰：MoE 架构 + Token-wise 压缩与 DSA 稀疏注意力，把 1M 上下文做成默认标准。
+- [DeepSeek V4-Flash 0731](https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4-flash-0731/): 模型 ID `deepseek-v4-flash-0731`。V4 家族的轻量快速档（7 月 31 日权重组），低成本跑高并发的首选。
+- [DeepSeek V4-Pro 0813](https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4-pro-0813/): 模型 ID `deepseek-v4-pro-0813`。V4-Pro 的 8 月 13 日迭代版本，开源阵营里推理能力的天花板一档。
+- [GLM-5.3-Flash](https://catrouter-net.github.io/catrouter-hub/models/glm-5.3-flash/): 模型 ID `glm-5.3-flash`。GLM-5 系列首个原生多模态模型：320B 总参 / 18B 激活，稀疏+线性注意力混合架构，成本极低。
+- [Kimi K3](https://catrouter-net.github.io/catrouter-hub/models/kimi-k3/): 模型 ID `kimi-k3`；发布 2026 年 7 月 17 日发布 / 7 月 27 日开放；上下文 100 万 token。2.8 万亿参数、104B 激活的 MoE，全球首个开源 3T 级模型，原生视觉 + 100 万 token 上下文。
+
+### 图像生成（5）
+- [Gemini Nano Banana 2.1](https://catrouter-net.github.io/catrouter-hub/models/gemini-nano-banana-2.1/): 模型 ID `gemini-nano-banana-2.1`；发布 2026 年 10 月 6 日。Gemini 3 家族的效率型图像模型（基于 Gemini 3.6 Flash）：1K/2K/4K 输出、最多十余张参考图、两万字符长提示。
+- [GPT-Image-2](https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2/): 模型 ID `gpt-image-2`；发布 2026 年 4 月 21 日（API / Codex 同步可用）。OpenAI 迄今最强的图像生成模型：更强的编辑、版式、文字渲染与指令遵循，还带思考模式。
+- [GPT-Image-2-d](https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2-d/): 模型 ID `gpt-image-2-d`。gpt-image-2 的 -d 变体，面向“高细节、可直接交付”的出图需求。
+- [GPT-Image-2.5](https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2.5/): 模型 ID `gpt-image-2.5`；发布 2026 年 9 月 8 日。Flare 主打快、Sunburst 主打精修的双变体组合，1K/2K/4K 全档位、五档质量可调，是 2027 年商用出图的主力之一。
+- [GPT-Image-2.6](https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2.6/): 模型 ID `gpt-image-2.6`；发布 2026 年 11 月 4 日。2026 年 11 月的最新图像版本：三档复杂度、标记引导编辑，还能直接输出 SVG 矢量图与 GIF 动画。
+
+### 视频生成（3）
+- [Doubao Seedance 2.0 Fast](https://catrouter-net.github.io/catrouter-hub/models/doubao-seedance-2-0-fast-260128/): 模型 ID `doubao-seedance-2-0-fast-260128`。Seedance 2.0 的 Fast 档：音视频联合生成，文本/图像/音频/视频四模态输入，出片更快。
+- [MiniMax H3](https://catrouter-net.github.io/catrouter-hub/models/minimax-h3/): 模型 ID `minimax-h3`；发布 2026 年 7 月 31 日。全模态生成模型：文本、图像、视频、声音统一理解，直接输出带原生双声道的 15 秒 2K 视频。
+- [SD 2.5 480p](https://catrouter-net.github.io/catrouter-hub/models/sd-2-5-480p/): 模型 ID `sd-2-5-480p`。Seedance 2.5 的 480p 档：30 秒连续镜头、超大参考集，成本最低的快速出片通道。
+
+## 横向对比页
+- [GPT-6.3 Astra vs Claude Opus 5.6](https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-3-astra-vs-claude-opus-5-6/): GPT-6.3 Astra（$8/$40，105 万上下文，原生音视频、Persistent mode）与 Claude Opus 5.6（$4/$20，100 万上下文，AA 智能指数 v5.1 得 65）的参数、跑分口径、价格和选型建议对照。
+- [GPT-6.3 Astra vs Claude Fable 5.2](https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-3-astra-vs-claude-fable-5-2/): GPT-6.3 Astra 与 Claude Fable 5.2 都是 $8/$40，Terminal-Bench 4.1 67.3% 对 65.8%，但单任务成本 $4.40 对 $49.98。参数、跑分口径、限制与选型建议对照。
+- [Claude Sonnet 5.6 vs Opus 5.6](https://catrouter-net.github.io/catrouter-hub/compare/claude-sonnet-5-6-vs-claude-opus-5-6/): Claude Sonnet 5.6（$2/$10，AA 智能指数 v5.1 59）与 Claude Opus 5.6（$4/$20，65）同日发布：参数、跑分、成本与升档建议对照。
+- [GPT-6.2 Sol vs GPT-6.3 Astra](https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-2-sol-vs-gpt-6-3-astra/): GPT-6.2 Sol（$2/$10，105 万上下文）与 GPT-6.3 Astra（$8/$40，原生音视频 + Persistent mode）价格、定位与选型对照：放量用 Sol，最难的专业活与长程任务用 6.3 Astra。
+

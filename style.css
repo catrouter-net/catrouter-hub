@@ -144,3 +144,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:22px 0 40px}
  .calc-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 一句话答案（结构化摘要，便于搜索引擎与 AI 引用） */
+.answer{border:1px solid var(--line);border-left:3px solid var(--signal);background:var(--panel);padding:13px 15px;margin:0 0 20px;font-size:13.5px;line-height:1.8}
+.answer b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--signal);margin-bottom:5px;font-weight:500}
+.answer p{margin:0;color:var(--ink)}

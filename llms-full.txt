@@ -1,0 +1,628 @@
+# CatRouter 模型索引 · 完整版（37 个模型 + FAQ）
+
+> 站点 https://catrouter-net.github.io/catrouter-hub/ ｜ OpenAI 兼容 https://catrouter.net/v1 ｜ Anthropic 原生 https://catrouter.net ｜ 更新 2026-12-31
+
+## Anthropic Claude
+
+### Claude Fable 5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5/
+- 模型 ID：`claude-fable-5` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 6 月 9 日
+- 上下文窗口：100 万 token
+- 层级：Mythos-class，能力位于 Opus 之上
+- 输出：支持超长单次输出（与 Opus 5.5 同级规格）
+- 特殊机制：内置安全分类器，可能拒绝部分请求
+- 同源型号：Claude Mythos 5（仅限 Glasswing 计划内的受审机构）
+- 简介：Mythos 级别的能力，Anthropic 面向公众开放的最强型号，任务越长越复杂，领先幅度越大。
+- 常见问题：
+  - Q：Fable 5 和 Mythos 5 有什么区别？ A：底层权重相同，Fable 5 面向公众并加了安全分类器；Mythos 5 只在 Project Glasswing 内提供给受审机构。
+  - Q：被安全分类器拒绝怎么办？ A：先确认请求是否触及网络安全/生物双用途边界，再考虑降级到 Opus 5.5 或改写任务目标，不要机械重试。
+  - Q：什么时候该用 Fable 5？ A：Opus 5.5 开到高 effort 后仍然达不到评测要求时，才值得付 Fable 5 的溢价。
+
+### Claude Fable 5.1
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5-1/
+- 模型 ID：`claude-fable-5-1` ｜ 厂商：Anthropic ｜ 类型：文本
+- 价格：输入 $10 / 百万 token，输出 $50 / 百万 token
+- 输入：$10 / 百万 token
+- 输出：$50 / 百万 token
+- 缓存读取：$0.25 / 百万 token（比 Fable 5 低 75%）
+- 缓存写入：5 分钟 $12.50，1 小时 $20
+- Batch：输入输出各五折
+- 默认 effort：Claude Code 用 High，Cowork / claude.ai 用 Medium
+- 模型 ID：claude-fable-5-1
+- 简介：和 Fable 5 同价，缓存读取便宜 75%，长跑 Agent 的账单能省掉四分之一到近一半；同一底层模型另有 Mythos 5.1，只差在安全防护层级。
+- 常见问题：
+  - Q：Fable 5.1 和 Fable 5 差在哪？ A：同价、同输入输出单价，差别在能力与缓存读取价格：缓存读取便宜 75%，重 Agent 负载整体省 25%–45%。
+  - Q：和 Mythos 5.1 怎么选？ A：同一个模型，Mythos 5.1 防护更严、只对特定机构开放；一般业务用 Fable 5.1。
+  - Q：怎么把缓存吃满？ A：把系统提示、工具定义、长文档放在请求前部并保持字节一致，显式标注 cache_control。
+
+### Claude Fable 5.2
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-fable-5-2/
+- 模型 ID：`claude-fable-5-2` ｜ 厂商：Anthropic ｜ 类型：文本
+- 上下文窗口：100 万 token
+- 价格：输入 $8 / 百万 token，输出 $40 / 百万 token
+- 单次输出：12.8 万 token
+- 输入：$8 / 百万 token
+- 输出：$40 / 百万 token
+- 缓存读取：$0.20 / 百万 token
+- 缓存写入：5 分钟 $10，1 小时 $16
+- Batch：输入输出各五折
+- Fast mode：输出速度最多 2.5 倍，$16 / $80（报道口径）
+- 默认 effort：high，思考常开不可关
+- 知识截止：2026 年 6 月
+- 模型 ID：claude-fable-5-2
+- 简介：输入降到 $8、输出 $40，比 5.1 便宜两成，输出速度提三成。官方口径里这是目前公开可用的最强模型，另有同源的 Mythos 5.2，仅核验机构可用。
+- 常见问题：
+  - Q：Fable 5.2 比 5.1 便宜多少？ A：标准价 $8/$40，比 5.1 的 $10/$50 低 20%；缓存读取 $0.20、5 分钟缓存写 $10，也各降了一档。
+  - Q：Fast mode 值不值得开？ A：速率最高 2.5 倍，价格翻倍到 $16/$80。交互式改代码、等待感明显的场景值得，批量跑数据不值得。
+  - Q：为什么我一调用就 400？ A：三个常见原因：传了 temperature / top_p / top_k、显式关 thinking、用了强制工具调用。这三样在这一代都不支持。
+
+### Claude Haiku 5.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-haiku-5-5/
+- 模型 ID：`claude-haiku-5-5` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 10 月 7 日
+- 上下文窗口：100 万 token
+- 定位：Claude 5.5 家族最轻量款
+- 最大输出：12.8 万 token
+- 思考模式：自适应思考 + effort 参数
+- 计费注意：沿用 4.7 之后的新分词器，同样文字约多 30% token
+- 简介：5.5 家族里最快、最省的一档，专为高并发、成本敏感型业务准备，同样给到 100 万 token 上下文。
+- 常见问题：
+  - Q：Haiku 5.5 会不会明显比 Sonnet 弱？ A：轻量档在复杂推理上仍有差距，但分类、抽取、翻译这类结构化任务表现足够，成本能省一大截。
+  - Q：为什么同样文本 token 变多了？ A：5.5 家族换了新分词器，官方明确提示同文本约多 30% token，成本模型要重建。
+  - Q：高并发场景中转站扛得住吗？ A：选择多线路、带智能路由与故障切换的中转平台更稳，单线上游被打挂时不至于整体不可用。
+
+### Claude Opus 4.8
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-opus-4-8/
+- 模型 ID：`claude-opus-4-8` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 5 月 28 日
+- 上下文窗口：100 万 token（测试版）
+- 最大输出：12.8 万 token
+- 跑分：SWE-bench Pro 69.2%、Terminal-Bench 2.1 74.6%、MRCR v2 76%
+- 商业评测：GDPval-AA Elo 1890，领先 GPT-5.5 121 分
+- 推理：无工具 HLE 49.8%，挂工具 57.9%
+- 简介：Opus 4.7 之后仅隔 41 天的大版本，把“代码诚实度”和长周期自主运行做实，至今仍是大量存量项目的稳定主力。
+- 常见问题：
+  - Q：现在上 4.8 还是直接上 5.5？ A：新项目直接 5.5，单位成本更低；已有 4.8 评测基线与提示词的项目保留 4.8 更稳，可双模型灰度对比。
+  - Q：4.8 的 Dynamic Workflows 会不会额外收费？ A：按实际 token 计费，子代理并行会放大消耗，建议先用小任务量估算单价再放量。
+  - Q：中转站能否同时调 4.8 和 5.5？ A：可以，同一把 Key 切换模型名即可，便于做 A/B 对照。
+
+### Claude Opus 5.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-opus-5-5/
+- 模型 ID：`claude-opus-5-5` ｜ 厂商：Anthropic ｜ 类型：文本
+- 上下文窗口：100 万 token
+- 最大输出：12.8 万 token（Batch API 300 万以内）
+- 思考模式：自适应思考，常开不可关闭，默认 effort = medium
+- 输入/输出：文本+图像 → 文本
+- 知识截止：2026 年 6 月
+- 发布节奏：2026 年 7 月 24 日正式发布
+- 简介：Opus 5.5 在绝大多数工作上已达到 Claude Fable 5.1 的水平，运行成本却比 Opus 5 低约 40%，是当前 Claude 家族里性价比最高的旗舰。
+- 常见问题：
+  - Q：Opus 5.5 和 Opus 4.8 该选哪个？ A：预算敏感、任务量大选 Opus 5.5，单位成本比 Opus 5 低约 40%；已有 4.8 提示词体系且稳定的项目可以保留 4.8，新项目直接上 5.5 更划算。
+  - Q：思考模式不能关闭会影响费用吗？ A：会影响。5.5 的自适应思考常开，可通过 effort 档位控制推理深度，简单任务用低 effort 即可明显压低 token 消耗。
+  - Q：中转站调用会不会串号或丢上下文？ A：不会。中转只做转发，thinking block 与请求一一对应；但要注意 thinking block 与产生它的账号绑定，换账号重放历史会报错。
+
+### Claude Opus 5.6
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-opus-5-6/
+- 模型 ID：`claude-opus-5-6` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 12 月 21 日
+- 上下文窗口：100 万 token
+- 价格：输入 $4.00 / 百万 token，输出 $20.00 / 百万 token
+- 最大输出：12.8 万 token
+- 思考模式：自适应思考，常开不可关闭，默认 effort = medium
+- 输入/输出：文本+图像 → 文本
+- 缓存读取：$0.20 / 百万 token
+- Batch：输入 $2 / 输出 $10（半价）
+- Fast mode：最高 2.5 倍速，$8 / $40，仅 Google Cloud 提供
+- 知识截止：2026 年 10 月
+- 模型 ID：claude-opus-5-6
+- 简介：与 Sonnet 5.6 同日发布，价格与 Opus 5.5 持平（输入 $4 / 输出 $20）。AA 智能指数 v5.1 以 65 登顶，FrontierCode 2.0 57.6%、Terminal-Bench 4.1 73.0%，视觉与空间感知大幅增强。
+- 常见问题：
+  - Q：Claude Opus 5.6 比 Opus 5.5 贵吗？ A：不贵。输入 $4 / 输出 $20，缓存读取 $0.20，与 Opus 5.5 完全一致；Batch 半价，Fast mode 为 $8 / $40 且目前只在 Google Cloud。
+  - Q：Opus 5.6 和 Claude Fable 5.2 怎么选？ A：Anthropic 官方对比表里 Opus 5.6 每一行都领先 Fable 5.2，价格还便宜一半。官方仍建议：当 Opus 5.6 即使提高 effort 也搞不定时，再试 Fable 5.2。
+  - Q：Opus 5.6 和 Sonnet 5.6 怎么选？ A：默认用 Sonnet 5.6（$2 / $10），它已经超过上一代 Opus 5.5 的编码水平；最难的长程任务、视觉/3D 与法律研究再上 Opus 5.6（$4 / $20）。
+  - Q：思考模式不能关闭会影响费用吗？ A：会影响。5.6 的自适应思考常开，可通过 effort 档位控制推理深度；Medium 档下 FrontierCode 2.0 已经比 Opus 5.5 高得多，简单任务用低 effort 能明显压成本。
+  - Q：为什么有时候返回的不是 Opus 5.6？ A：因为触发了安全防护：生物、网络安全、部分 AI 研究（LLM 预训练）与密码学类请求会被自动转给更早的模型（生物类转 Opus 5）。这是 Anthropic 的默认行为，API 返回里会有提示。
+  - Q：支持图片输入吗？能生成图片吗？ A：支持文本与图像输入，读图表、图纸与截图走查很强；但不能直接生成图片或视频，而是写代码去画。
+
+### Claude Sonnet 5.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-sonnet-5-5/
+- 模型 ID：`claude-sonnet-5-5` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 9 月 28 日
+- 上下文窗口：100 万 token
+- 定位：Claude 5.5 家族的速度/成本均衡款
+- 最大输出：12.8 万 token
+- 思考模式：自适应思考 + effort 参数可调
+- 典型跑分：Terminal-Bench 4.0 = 70.6%（Sonnet 5 为 10.3%）
+- 简介：速度与智能最均衡的一档：Terminal-Bench 4.0 从 Sonnet 5 的 10.3% 直接拉到 70.6%，价格却仍在中端区间。
+- 常见问题：
+  - Q：Sonnet 5.5 适合替代 Opus 吗？ A：大部分日常任务够用，成本低一档；只在超长程、超高难度推理上仍建议用 Opus 5.5 或 Fable 5。
+  - Q：Terminal-Bench 4.0 分数为什么重要？ A：它衡量的是命令行环境下的真实 Agent 作业能力，比单纯的问答跑分更贴近工程落地效果。
+  - Q：能和中转站的自定义 Key 一起用吗？ A：可以。把 BaseURL 指向中转地址、Key 换成中转 Key，SDK 侧不需要改业务代码。
+
+### Claude Sonnet 5.6
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/claude-sonnet-5-6/
+- 模型 ID：`claude-sonnet-5-6` ｜ 厂商：Anthropic ｜ 类型：文本
+- 发布时间：2026 年 12 月 21 日
+- 上下文窗口：100 万 token
+- 价格：输入 $2.00 / 百万 token，输出 $10.00 / 百万 token
+- 最大输出：12.8 万 token
+- 思考模式：自适应思考，常开不可关闭，默认 effort = medium
+- 输入/输出：文本+图像 → 文本
+- 缓存读取：$0.10 / 百万 token
+- Batch：输入 $1 / 输出 $5（半价）
+- 知识截止：2026 年 10 月
+- 模型 ID：claude-sonnet-5-6
+- 简介：与 Opus 5.6 同日发布，价格与 Sonnet 5.5 持平（输入 $2 / 输出 $10），已默认部署到 Claude 免费版；FrontierCode 2.0 得 52.1%，超过上一代 Opus 5.5 的 47.3%，是当前最值得放量的通用模型。
+- 常见问题：
+  - Q：Claude Sonnet 5.6 和 Opus 5.6 怎么选？ A：默认用 Sonnet 5.6（$2 / $10），单价是 Opus 5.6 的一半，编码已超过上一代 Opus 5.5；最难的长程任务、视觉/3D 与法律研究再上 Opus 5.6（$4 / $20）。
+  - Q：Sonnet 5.6 比 Sonnet 5.5 强在哪？ A：FrontierCode 2.0 52.1% 对 42.2%，Terminal-Bench-Science 0.1 74.9%，AA 智能指数 59 对 52；文档审计与幻灯片修改的准确率提升明显。
+  - Q：Sonnet 5.6 有什么退步吗？ A：Terminal-Bench 4.1 67.9% 略低于 Sonnet 5.5 的 68.8%，AA-Briefcase 多任务办公也低了一些；长时间终端任务与多文件办公项目建议先测。
+  - Q：Sonnet 5.6 能关闭思考吗？ A：不能。这对 Sonnet 是新变化：关掉 thinking 会直接报错。想降延迟或成本，改设 effort = low 并提高 max_tokens。
+  - Q：Sonnet 5.6 涨价了吗？ A：没有。输入 $2 / 输出 $10，缓存读取 $0.10，与 Sonnet 5.5 同价；Batch 半价。
+
+## OpenAI GPT
+
+### GPT-5.4
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-5.4/
+- 模型 ID：`gpt-5.4` ｜ 厂商：OpenAI ｜ 类型：文本
+- 上下文窗口：百万 token 级
+- 定位：GPT-5 家族成熟稳定版本
+- 生态：OpenAI 兼容协议全覆盖
+- 特点：历史提示词与工具定义兼容性最好
+- 建议：新项目上 5.5/5.6，存量项目可保留 5.4 做灰度
+- 简介：GPT-5 家族里兼容性最好、提示词最稳的一档，很多存量业务至今仍跑在 5.4 上。
+- 常见问题：
+  - Q：5.4 会不会被官方下线？ A：短期内仍在服务，但新特性不再覆盖；建议提前准备好 5.5/5.6 的对照评测。
+  - Q：能直接换成 5.5 吗？ A：协议兼容，改模型名即可；但输出风格与长度可能有差异，需要重跑评测集。
+  - Q：中转站能同时提供 5.4 和 5.5 吗？ A：可以，同一把 Key 按模型名切换，便于灰度。
+
+### GPT-5.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-5.5/
+- 模型 ID：`gpt-5.5` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 4 月 23 日
+- 上下文窗口：100 万 token
+- 价格：输入 $5 / 百万 token，输出 $30 / 百万 token
+- Fast 模式：速度 1.5 倍，成本 2.5 倍
+- Codex 场景：40 万 token 上下文
+- 批量优惠：Batch / Flex 按标准价五折
+- 简介：百万 token 上下文、$5/$30 每百万 token 的五代主力，至今仍是大量生产系统的默认模型。
+- 常见问题：
+  - Q：GPT-5.5 还有必要用吗？ A：存量生产系统仍大量依赖它，且 Batch 五折、生态成熟，短期不会被替代。
+  - Q：Fast 模式值得开吗？ A：只有强实时交互才值得，2.5 倍成本换来 1.5 倍速度，批量任务不划算。
+  - Q：100 万上下文和 Codex 的 40 万冲突吗？ A：不冲突，是两个入口的不同规格，长代码任务建议走 API 侧。
+
+### GPT-5.6 Sol
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-5.6-sol/
+- 模型 ID：`gpt-5.6-sol` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026年6月26日预览 / 7月9日正式
+- 上下文窗口：百万级 token
+- 价格：Sol 高于 Terra，但比 GPT-6 系列低
+- 家族：GPT-5.6（Sol 旗舰 / Terra 均衡 / Luna 性价比）
+- 输出：支持长输出任务
+- 特性：提示词缓存只追加前缀，长任务可复用计算
+- 简介：五代收官之作：在编程、知识工作、网络安全与科学领域全面达到前沿水平，且用更少 token、更低成本完成同样的活。
+- 常见问题：
+  - Q：GPT-5.6 Sol 和 GPT-6 Sol 选哪个？ A：已经在跑 5.6 的项目不必急换；新项目能力优先用六代，成本优先继续用 5.6 Sol。
+  - Q：提示词缓存对中转站有效吗？ A：对支持 cache 透传的中转平台有效，选择透传上游缓存头的服务才能吃到这部分成本红利。
+  - Q：Sol / Terra / Luna 怎么分工？ A：Sol 打硬仗、Terra 跑日常、Luna 扛高并发，同一把中转 Key 切模型名即可。
+
+### GPT-5.6 Terra
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-5.6-terra/
+- 模型 ID：`gpt-5.6-terra` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026年7月9日
+- 价格：约为 GPT-5.5 的一半
+- 定位：GPT-5.6 均衡款，日常办公主力
+- 能力对标：与 GPT-5.5 持平
+- 家族：Sol 旗舰 / Terra 均衡 / Luna 极致性价比
+- 简介：性能对标 GPT-5.5，价格只要一半——GPT-5.6 家族里最值得当“日常主力”的均衡款。
+- 常见问题：
+  - Q：Terra 真能替代 GPT-5.5 吗？ A：官方给的是“性能有竞争力、成本一半”，建议先用真实业务样本做 A/B，再决定全量替换。
+  - Q：为什么在 ChatGPT 里选不到 Terra？ A：官方把它放在 Work、Codex 与 API 侧，普通对话入口不开放；走中转 API 反而更灵活。
+  - Q：降价后质量会掉吗？ A：结构化任务差异很小，长程复杂推理仍有差距，关键链路建议保留 Sol 兜底。
+
+### GPT-6 Astra
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6-astra/
+- 模型 ID：`gpt-6-astra` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 9 月 4 日
+- 上下文窗口：105 万 token
+- 价格：输入 $10 / 百万 token，输出 $50 / 百万 token
+- 最大输出：12.8 万 token
+- 推理强度：Low / Medium / High / Very High / Max 五档
+- 能力：文本+图像输入，网页搜索、文件搜索、代码编写与执行
+- 简介：六代首个发布的型号，官方定位“最智能、最对齐”，105 万 token 上下文 + 五档推理强度。
+- 常见问题：
+  - Q：Astra 五档推理怎么选？ A：简单问答用 Low，工程与文档用 Medium/High，难题与评测冲刺用 Very High/Max，逐档试一次就能摸到成本拐点。
+  - Q：Astra 比 6.1 Sol 强多少？ A：Astra 是六代开篇的最高能力档，6.1 Sol 是后续的性价比迭代；能力上限 Astra 高，单位成本 6.1 Sol 低 5 倍左右。
+  - Q：为什么长上下文更贵？ A：长上下文按输入 token 计费且官方设溢价档，建议先摘要再长上下文，避免整包无脑塞。
+
+### GPT-6 Sol
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6-sol/
+- 模型 ID：`gpt-6-sol` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 9 月 22 日（家族扩展）
+- 上下文窗口：105 万 token 级别
+- 家族：GPT-6（Astra / Sol / Luna 三线）
+- 输出：12.8 万 token 级别
+- 定位：六代主力，兼顾能力与成本
+- 简介：GPT-6 家族的主力型号，发布后直接接替 GPT-5.6 Sol 成为 ChatGPT 的默认六代模型。
+- 常见问题：
+  - Q：GPT-6 Sol 和 6.1 Sol 差在哪？ A：6.1 是 9 月 29 日的迭代版本，价格更激进；6 Sol 更早、生态兼容更成熟，存量项目可先不动。
+  - Q：六个代际的模型名怎么记？ A：Astra 最高能力、Sol 主力、Luna 极致性价比、6.1 Sol 最新迭代，按预算与能力需求对号入座。
+  - Q：中转站支持流式输出吗？ A：支持，OpenAI 兼容协议下的 stream 参数照常可用。
+
+### GPT-6.1 Sol
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6.1-sol/
+- 模型 ID：`gpt-6.1-sol` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 9 月 29 日
+- 上下文窗口：105 万 token
+- 价格：输入 $2.00 / 百万 token，输出 $10.00 / 百万 token
+- 最大输出：13 万 token
+- 知识截止：2026 年 4 月 30 日
+- 能力：文本+图像输入、网页搜索、文件搜索、代码编写与执行
+- 简介：OpenAI 当前最新旗舰：105 万 token 上下文、13 万 token 输出，输入 $2 / 输出 $10 每百万 token，是六代家族里最值得放量的一档。
+- 常见问题：
+  - Q：GPT-6.1 Sol 和 GPT-6 Astra 怎么选？ A：追求极致能力用 Astra，追求性价比与放量用 6.1 Sol（$2/$10 对比 $10/$50，差 5 倍）。
+  - Q：105 万上下文会不会很贵？ A：要看实际填充量，长上下文按输入 token 计费，建议配合提示词缓存与摘要压缩控制成本。
+  - Q：能用 OpenAI 官方 SDK 直连中转吗？ A：可以，只改 base_url 与 api_key，其余参数不变。
+
+### GPT-6.2 Astra
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6.2-astra/
+- 模型 ID：`gpt-6.2-astra` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 11 月 17 日
+- 上下文窗口：105 万 token
+- 价格：输入 $8.00 / 百万 token，输出 $40.00 / 百万 token
+- 最大输出：13 万 token
+- 缓存输入：$0.40 / 百万 token
+- 知识截止：2026 年 5 月 18 日
+- 简介：2026 年 11 月 17 日发布的一代旗舰，输入 $8 / 输出 $40、缓存 $0.40，比 6 Astra 全面降价两成。已被 GPT-6.3 Astra 接替，但仍是大量在跑的生产型号。
+- 常见问题：
+  - Q：GPT-6.2 Astra 和 GPT-6.3 Astra 怎么选？ A：直接用 6.3。两者同价（$8 / $40），6.3 速度更快、多了原生音视频与 Persistent mode，单任务成本更低。
+  - Q：GPT-6.2 Astra 比 GPT-6 Astra 贵还是便宜？ A：更便宜。输入输出各降 20%，缓存输入从 $1.00 降到 $0.40。
+  - Q：GPT-6.2 Astra 幻觉严重吗？ A：AA-Omniscience 口径下约 59%，含义是「面对不掌握的事实更倾向作答」。事实性引用类任务建议加检索并人工复核。
+
+### GPT-6.2 Sol
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6.2-sol/
+- 模型 ID：`gpt-6.2-sol` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 11 月 17 日
+- 上下文窗口：105 万 token
+- 价格：输入 $2.00 / 百万 token，输出 $10.00 / 百万 token
+- 最大输出：13 万 token
+- 缓存输入：$0.10 / 百万 token
+- 知识截止：2026 年 6 月 1 日
+- 简介：6.2 一代的效率款，价格与 6.1 Sol 持平（$2 / $10），FrontierCode 2.0 上只差旗舰 Astra 0.5 分，成本约五分之一。
+- 常见问题：
+  - Q：GPT-6.2 Sol 和 GPT-6.2 Astra 怎么选？ A：默认选 Sol（$2 / $10）。只有任务确实卡在能力上限——科研、复杂法律文书、3D 工程——再上 Astra（$8 / $40）。
+  - Q：GPT-6.2 Sol 比 6.1 Sol 强在哪？ A：多步 Agent 更稳、同样预算能完成更多任务；FrontierCode 2.0 与 LifeVal 上明显更好，价格没变。
+  - Q：GPT-6.2 Sol 和 GPT-6.3 Astra 怎么选？ A：放量、日常用 6.2 Sol；最难的专业活与长程任务用 6.3 Astra。两者定位不同，不是替代关系。
+
+### GPT-6.3 Astra
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-6.3-astra/
+- 模型 ID：`gpt-6.3-astra` ｜ 厂商：OpenAI ｜ 类型：文本
+- 发布时间：2026 年 12 月 11 日
+- 上下文窗口：105 万 token（输入上限 92.2 万 token）
+- 价格：输入 $8.00 / 百万 token，输出 $40.00 / 百万 token
+- 最大输出：12.8 万 token
+- 缓存输入：$0.40 / 百万 token
+- 长上下文：超过 27.2 万 token：$16 / $0.80 / $60（每百万）
+- 新能力：原生音视频理解、Persistent mode
+- 速度：标准与 Fast 模式比 6.2 快 25%
+- 知识截止：2026 年 5 月
+- 简介：OpenAI 在 2026 年 12 月 11 日发布的新旗舰：价格与 6.2 Astra 持平（输入 $8 / 输出 $40），API 标准与 Fast 模式的速度各提 25%，首次原生支持音视频理解，并带来可独立工作数小时到 24 小时的 Persistent mode。
+- 常见问题：
+  - Q：GPT-6.3 Astra 比 6.2 Astra 贵吗？ A：不贵。标准价同为 $8 / $40，缓存输入同为 $0.40；API 速度还快 25%，ChatGPT 侧额度是 6.2 的 3 倍。
+  - Q：GPT-6.3 Astra 和 Claude Fable 5.2 怎么选？ A：Terminal-Bench 4.1 上 6.3 Astra 略高（67.3% 对 65.8%），单任务成本 $4.40 对 $49.98；AA 智能指数 Fable 5.2 略高（64.8 对 64.0），但单任务成本 $26.54 对 $6.13。要能力上限可以先试 6.3。
+  - Q：Persistent mode 怎么用？ A：目前只在 Codex 和 Responses API 提供，普通 Chat Completions 用不到。它给模型更多时间反复质疑假设、迭代尝试，适合难题而不是快问快答。
+  - Q：支持音视频输入吗？ A：原生支持，音频和视频可以直接作为输入。但要走 Responses API，且中转通道要已开放对应端点。
+  - Q：有没有 GPT-6.3 Sol？ A：截至 2026-12-17 只有 GPT-6.3 Astra，没有 6.3 Sol；放量场景仍用 GPT-6.2 Sol 或 GPT-6.1 Sol。
+
+## Google 与 xAI
+
+### Gemini 3.8 Flash
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gemini-3.8-flash/
+- 模型 ID：`gemini-3.8-flash` ｜ 厂商：Google ｜ 类型：文本
+- 发布时间：2026 年 9 月 2 日
+- 形态：Gemini 3.8 Flash / 3.8 Flash Cyber 双变体
+- DeepSWE v1.1：73.7%（3.7 Flash 为 65.3%）
+- 对标：与 Opus 5 的 74.0% 仅差 0.3pt
+- 可调项：effort 档位可控制质量/成本/延迟配比
+- 输入：文本、图像等多模态
+- 简介：六周内第三次 Flash 迭代：DeepSWE v1.1 从 65.3% 涨到 73.7%，距离 Opus 5 只差 0.3 个百分点，价格仍是 Flash 档。
+- 常见问题：
+  - Q：3.8 Flash 真能对标 Opus 5 吗？ A：在 DeepSWE v1.1 上只差 0.3 个百分点，但综合能力与稳定性仍有差距；做工程 Agent 完全够用，做高价值决策建议双模型交叉验证。
+  - Q：为什么复杂任务反而更贵？ A：3.8 Flash 会主动多走推理步、多调工具，token 消耗上升，单价比 3.7 低但账单可能变高。
+  - Q：Flash 和 Flash Cyber 怎么选？ A：通用业务用 Flash；涉及安全审计、漏洞分析类工作用 Cyber 变体。
+
+### Gemini 4 Argon
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gemini-4/
+- 模型 ID：`gemini-4` ｜ 厂商：Google DeepMind ｜ 类型：文本
+- 发布时间：2026 年 9 月发布，10 月中旬全球上线
+- 上下文窗口：100 万 token（统一）
+- 长解码：最长 100 万 token
+- 思考级别：low / medium / high 三档可调
+- 输入：文本、图像、视频（原生多模态）
+- 定位：全新前沿模型，非既有模型的微调或改造
+- 发布：2026 年 9 月发布，10 月中旬全球上线
+- 简介：Gemini 4 时代的第一款模型，不是前代的微调：把图像、视频、语言理解与推理、代码执行放进同一条链路，统一 100 万 token 上下文。
+- 常见问题：
+  - Q：Gemini 4 Argon 和 3.8 Flash 怎么选？ A：日常与批量用 3.8 Flash（便宜、快、够用）；硬活、长上下文、要跑代码的用 Argon。
+  - Q：100 万 token 真能跑满吗？ A：能，但延迟和成本随填充长度上升，实务上先检索再喂关键片段更划算。
+  - Q：为什么国内直连经常断？ A：长请求 + 跨境链路的组合最容易超时，换多节点中转并开重试是更现实的做法。
+
+### Gemini 4 Carbon
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gemini-4-carbon/
+- 模型 ID：`gemini-4-carbon` ｜ 厂商：Google DeepMind ｜ 类型：文本
+- 上下文窗口：1,048,576 token
+- 价格：输入 $2 / 百万 token（首发价，后续 $4），输出 $10 / 百万 token（首发价，后续 $20）
+- 同步输出上限：65,536 token
+- 长解码输出：最长 1,048,576 token
+- 输入：$2 / 百万 token（首发价，后续 $4）
+- 输出：$10 / 百万 token（首发价，后续 $20）
+- 缓存读取：$0.10 / 百万 token（输入价 95% 折扣）
+- 思考档位：low / medium（默认）/ high
+- 采样参数：不支持 temperature、top_p
+- 模型 ID：gemini-4-carbon
+- 简介：AA 智能指数 59 分排第一，漏洞发现 88.2%、修复 71.0%。输入 $2、输出 $10 的首发价，缺点是慢，思考档位开到 high 要等几分钟。
+- 常见问题：
+  - Q：Gemini 4 Carbon 现在能直接调吗？ A：能。11 月 10 日起面向开发者和企业开放，模型名 gemini-4-carbon，走 OpenAI 兼容协议即可。
+  - Q：$2/$10 会一直有效吗？ A：不会。首发价结束后是 $4/$20，官方没公布 Carbon 的截止日期，Argon 是明确到 11 月 30 日。做预算按 $4/$20 算更稳。
+  - Q：为什么它比 Argon 慢？ A：Carbon 答之前想得更久，会多试几种假设、检查边界情况，token 消耗也更大；着急的场景把 thinking 降到 low 或 medium。
+
+### Grok 4.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/grok-4.5/
+- 模型 ID：`grok-4.5` ｜ 厂商：SpaceXAI（xAI） ｜ 类型：文本
+- 定位：Grok 4 系列性价比版本
+- 特点：低延迟、低单价
+- 能力：对话、检索、轻量工具调用
+- 建议：日常高频调用优先，重度 Agent 上 4.7
+- 简介：Grok 家族的性价比位：响应快、价格低，适合高频对话与轻量 Agent。
+- 常见问题：
+  - Q：4.5 和 4.7 怎么分工？ A：高频轻任务用 4.5 控成本，长程难题切 4.7，同一把 Key 直接换模型名。
+  - Q：4.5 支持工具调用吗？ A：支持基础工具调用，复杂多步编排建议上 4.7。
+  - Q：延迟能降到多少？ A：取决于中转线路，选国内多节点 + 智能路由的平台首字延迟明显优于跨境直连。
+
+### Grok 4.7
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/grok-4.7/
+- 模型 ID：`grok-4.7` ｜ 厂商：SpaceXAI（xAI） ｜ 类型：文本
+- 发布时间：2026 年 9 月
+- 基座：比 Grok 4.6 更大
+- 训练：更长强化学习周期 + 偏难任务混合
+- 强项：自我验证、长上下文管理、数小时长任务
+- 部署：已上 Amazon Bedrock、Azure AI Foundry、Cursor
+- 形态：多模态大语言模型
+- 简介：换了更大基座、用更长 RL 周期在“数小时级难题”上重训，主打自我检查与超长上下文管理。
+- 常见问题：
+  - Q：Grok 4.7 最大变化是什么？ A：不是跑分，而是训练目标转向长时难题与自我检查，Agent 场景的返工率明显下降。
+  - Q：和 4.6 比值得升级吗？ A：做长程 Agent、专业文档交付值得；只做短问答的话差异不明显。
+  - Q：Bedrock 和直连官方有什么区别？ A：Bedrock 是企业云通道，计费与配额独立；中转平台则统一成 OpenAI 兼容接口，配置最简单。
+
+## 国产与开源
+
+### DeepSeek V4
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4/
+- 模型 ID：`deepseek-v4` ｜ 厂商：DeepSeek ｜ 类型：文本
+- 发布时间：2026 年 4 月 24 日
+- 上下文窗口：100 万 token，官方服务默认
+- 架构：DeepSeekMoE + 多 Token 预测（MTP）
+- 上下文：100 万 token，官方服务默认
+- 关键创新：Token-wise 压缩 + DeepSeek Sparse Attention（DSA）
+- 版本：V4 / V4-Pro 双档
+- 开源：预览版同步开源
+- 简介：百万上下文普惠的开源旗舰：MoE 架构 + Token-wise 压缩与 DSA 稀疏注意力，把 1M 上下文做成默认标准。
+- 常见问题：
+  - Q：V4 和 V4-Pro 什么区别？ A：V4 是通用档，V4-Pro 是能力更强的旗舰档，官方称其超过现有全部开源模型。
+  - Q：1M 上下文实际能跑满吗？ A：架构做了压缩与稀疏注意力优化，能跑满，但延迟和成本随填充长度上升，建议按任务裁剪。
+  - Q：开源模型为什么还要用中转？ A：省掉部署、扩缩容、故障切换与结算的工程量，按量付费即可上线。
+
+### DeepSeek V4-Flash 0731
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4-flash-0731/
+- 模型 ID：`deepseek-v4-flash-0731` ｜ 厂商：DeepSeek ｜ 类型：文本
+- 版本：V4-Flash，2026-07-31
+- 定位：轻量 / 快速 / 低单价
+- 后续：V4.1 Flash 于 9 月 10 日发布，能力进一步上探
+- 架构：非对称结构，小成本大智能
+- 场景：批量、高并发、延迟敏感
+- 简介：V4 家族的轻量快速档（7 月 31 日权重组），低成本跑高并发的首选。
+- 常见问题：
+  - Q：Flash 和 Pro 差距大吗？ A：复杂推理和长程任务差距明显，模板化与轻量任务差距很小，按任务分层选型最划算。
+  - Q：0731 后缀可以省略吗？ A：不建议。省略后可能落到默认权重组，效果与账单都会变。
+  - Q：高并发怎么扛？ A：用多线路中转分摊上游限流，并准备降级到更轻档模型的兜底策略。
+
+### DeepSeek V4-Pro 0813
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/deepseek-v4-pro-0813/
+- 模型 ID：`deepseek-v4-pro-0813` ｜ 厂商：DeepSeek ｜ 类型：文本
+- 版本：V4-Pro，2026-08-13 迭代
+- 架构：MoE + MTP，1M 上下文
+- 定位：开源最强推理档
+- 计费：按 token 按量
+- 特点：长上下文 + 强推理，Agent 友好
+- 简介：V4-Pro 的 8 月 13 日迭代版本，开源阵营里推理能力的天花板一档。
+- 常见问题：
+  - Q：0813 这个后缀重要吗？ A：重要。同名不同后缀是不同权重组，效果与价格都可能不同，接入时必须写全模型名。
+  - Q：V4-Pro 比 V4 贵多少？ A：Pro 档单价更高，适合难题；日常任务用 V4 或 Flash 档更划算。
+  - Q：能私有化部署吗？ A：权重开源可自建，但 1M 上下文对硬件要求高，多数团队用中转更省事。
+
+### GLM-5.3-Flash
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/glm-5.3-flash/
+- 模型 ID：`glm-5.3-flash` ｜ 厂商：智谱 AI ｜ 类型：文本
+- 总参数：320B
+- 激活参数：18B
+- 架构：稀疏注意力 + 线性注意力混合（开源前沿模型首例）
+- 能力：原生理解图像与视频，可生成可交互代码
+- 衍生：GLM-5.3-FlashX 推理速度最高 200 tokens/s
+- 定位：普惠级前沿模型
+- 简介：GLM-5 系列首个原生多模态模型：320B 总参 / 18B 激活，稀疏+线性注意力混合架构，成本极低。
+- 常见问题：
+  - Q：Flash 和 FlashX 怎么选？ A：需要实时交互用 FlashX（最高 200 tokens/s），后台批处理用 Flash 更省。
+  - Q：原生多模态和拼装方案差别大吗？ A：原生模型对图文视频的联合理解更连贯，跨模态指代与版面理解明显更稳。
+  - Q：320B 总参会不会很慢？ A：只激活 18B，实际推理成本远低于总参规模，这也是混合架构的意义。
+
+### Kimi K3
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/kimi-k3/
+- 模型 ID：`kimi-k3` ｜ 厂商：月之暗面 Moonshot AI ｜ 类型：文本
+- 发布时间：2026 年 7 月 17 日发布 / 7 月 27 日开放
+- 上下文窗口：100 万 token
+- 参数：2.8T 总参数 / 104B 激活
+- 关键技术：Kimi Delta Attention（KDA）+ Attention Residuals
+- 上下文：100 万 token
+- 模态：原生视觉理解
+- 开源：权重、技术报告与 Infra 技术同步开放
+- 简介：2.8 万亿参数、104B 激活的 MoE，全球首个开源 3T 级模型，原生视觉 + 100 万 token 上下文。
+- 常见问题：
+  - Q：K3 开源了为什么还要中转？ A：权重开源不等于能跑，2.8T MoE 的推理成本与工程复杂度极高，按量调用更现实。
+  - Q：K3 和 K2.5 差在哪？ A：参数约 3 倍、原生视觉、1M 上下文，长程编码与知识工作提升最明显。
+  - Q：1M 上下文怎么用才划算？ A：先做检索与摘要，再把关键片段送进长上下文，避免整包硬塞。
+
+## 图像生成
+
+### Gemini Nano Banana 2.1
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gemini-nano-banana-2.1/
+- 模型 ID：`gemini-nano-banana-2.1` ｜ 厂商：Google DeepMind ｜ 类型：图像
+- 发布时间：2026 年 10 月 6 日
+- 模型名：gemini-nano-banana-2.1（俗称 Nano Banana 2.1）
+- 基座：Gemini 3.6 Flash
+- 输出：1K / 2K / 4K
+- 参考图：最多约 10–14 张
+- 提示长度：最长 20,000 字符
+- 能力：蒙版编辑、主体一致性、图中文字渲染、thinking
+- 简介：Gemini 3 家族的效率型图像模型（基于 Gemini 3.6 Flash）：1K/2K/4K 输出、最多十余张参考图、两万字符长提示。
+- 常见问题：
+  - Q：Nano Banana 2.1 和 Nano Banana 2 差在哪？ A：2.1 在视觉设计、文字渲染、全景构图与多轮编辑一致性上更强，并且替换了 2 与 Pro 成为日常主力。
+  - Q：最多能用多少张参考图？ A：官方口径约 10–14 张（随档位与端点不同），中转侧可用张数以平台模型列表为准。
+  - Q：中文文字能直出吗？ A：短句、标题基本可直出，长段落建议拆分区块生成后再核对一遍。
+
+### GPT-Image-2
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2/
+- 模型 ID：`gpt-image-2` ｜ 厂商：OpenAI ｜ 类型：图像
+- 发布时间：2026 年 4 月 21 日（API / Codex 同步可用）
+- 发布：2026 年 4 月 21 日（API / Codex 同步可用）
+- 强项：精确编辑、复杂版式、密集文字渲染
+- 思考模式：可结合推理与工具、联网检索后出图
+- 定位：复杂视觉任务的主力生图模型
+- 后续：GPT-Image-2.5 / 2.6 已迭代上线
+- 简介：OpenAI 迄今最强的图像生成模型：更强的编辑、版式、文字渲染与指令遵循，还带思考模式。
+- 常见问题：
+  - Q：GPT-Image-2 和 2.5 / 2.6 怎么选？ A：2 是基线主力，2.5/2.6 在细节与标记引导编辑上更强；预算紧用 2，追求可用度用新版。
+  - Q：中文文字能准确渲染吗？ A：新版对密集文字与多语言渲染改善明显，但长句仍需拆分为短文案，出图后核对一遍。
+  - Q：批量出图怎么控成本？ A：固定种子 + 局部编辑替代整图重抽，配合中转的按量计费与用量统计盯单价。
+
+### GPT-Image-2-d
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2-d/
+- 模型 ID：`gpt-image-2-d` ｜ 厂商：OpenAI ｜ 类型：图像
+- 模型名：gpt-image-2-d（gpt-image-2 的变体后缀）
+- 定位：高细节 / 直出商用
+- 基础能力：继承 gpt-image-2 的编辑、版式与文字渲染
+- 适用：电商、广告、品牌视觉
+- 注意：不同平台对 -d 后缀的支持口径不一，接入前确认
+- 简介：gpt-image-2 的 -d 变体，面向“高细节、可直接交付”的出图需求。
+- 常见问题：
+  - Q：-d 和标准 gpt-image-2 有什么区别？ A：-d 是偏细节直出的变体标识，效果与计价以服务端为准；接入前先用同一提示词做对比出图。
+  - Q：可以先用标准档再出终稿吗？ A：推荐这么做：标准档定构图与文案，-d 出终稿，能显著降低单张成本。
+  - Q：中文密集文字能直出吗？ A：可以，但建议把长文案拆成短句、分区块渲染，成功率更高。
+
+### GPT-Image-2.5
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2.5/
+- 模型 ID：`gpt-image-2.5` ｜ 厂商：OpenAI ｜ 类型：图像
+- 发布时间：2026 年 9 月 8 日
+- 变体：GPT-Image-2.5 Flare（默认，快）/ Sunburst（精修，更慢）
+- 输出分辨率：1K / 2K / 4K
+- 质量档位：五档可调
+- 端点：文生图 + 参考图编辑
+- 能力：自然光照、复杂版式、密集文字
+- 简介：Flare 主打快、Sunburst 主打精修的双变体组合，1K/2K/4K 全档位、五档质量可调，是 2027 年商用出图的主力之一。
+- 常见问题：
+  - Q：Flare 和 Sunburst 怎么选？ A：批量与实时场景用 Flare；品牌主视觉、产品精修、印刷级素材用 Sunburst，愿意等时间换精度。
+  - Q：1K 和 4K 差多少成本？ A：分辨率越高单价越高，建议 1K 定构图与文案、4K 出终稿，能省下大量无效重试。
+  - Q：能直接替换 GPT-Image-2 吗？ A：接口形态一致，模型名换成 gpt-image-2.5 即可，输出质量与编辑一致性都有提升。
+
+### GPT-Image-2.6
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/gpt-image-2.6/
+- 模型 ID：`gpt-image-2.6` ｜ 厂商：OpenAI ｜ 类型：图像
+- 发布时间：2026 年 11 月 4 日
+- 变体：GPT-Image-2.6 Sunburst / Flare（编辑一致性与细节保留升级）
+- 复杂度：三档可调，配合 reasoning effort 控制出图速度
+- 新格式：SVG 矢量（1K，仅生成端点）、GIF 动画（2–64 帧，20–2000ms）
+- 标记编辑：原图 + 同尺寸透明 PNG 标记层 + 文字指令，一次请求完成圈选修改
+- 发布：2026 年 11 月 4 日
+- 简介：2026 年 11 月的最新图像版本：三档复杂度、标记引导编辑，还能直接输出 SVG 矢量图与 GIF 动画。
+- 常见问题：
+  - Q：SVG 是真正的矢量文件吗？ A：是。生成端点返回可编辑的形状结构，不含内嵌位图，适合 Logo 与图标交付。
+  - Q：GIF 支持多少帧？ A：2–64 帧，单帧时长 20–2000 毫秒，超出范围需要拆成多段生成。
+  - Q：标记编辑为什么报错？ A：常见原因是标记层被压平进原图、尺寸不一致，或与 mask 参数混用；按规范单独提交透明 PNG 图层即可。
+
+## 视频生成
+
+### Doubao Seedance 2.0 Fast
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/doubao-seedance-2-0-fast-260128/
+- 模型 ID：`doubao-seedance-2-0-fast-260128` ｜ 厂商：字节跳动 Seed ｜ 类型：视频
+- 基础模型：Seedance 2.0（2026 年 2 月 12 日发布）
+- 时长：4–15 秒
+- 分辨率：最高 1080P–2K，横竖屏可选
+- 音频：原生音频，口型与音效帧级同步
+- 输入：文本 / 图像 / 音频 / 视频 四模态
+- 版本后缀：260128 = 2026-01-28 权重组 / Fast 加速档
+- 简介：Seedance 2.0 的 Fast 档：音视频联合生成，文本/图像/音频/视频四模态输入，出片更快。
+- 常见问题：
+  - Q：Fast 档画质会差很多吗？ A：主要差在细节锐度与复杂运镜稳定性，构图与叙事一致性保持得不错，适合试稿不适合终稿。
+  - Q：260128 是什么？ A：是权重组/模型版本号，接入时要写全模型名，避免落到其他版本。
+  - Q：支持多语言口型同步吗？ A：支持，音视频联合生成下多语种口型匹配表现稳定。
+
+### MiniMax H3
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/minimax-h3/
+- 模型 ID：`minimax-h3` ｜ 厂商：MiniMax ｜ 类型：视频
+- 发布时间：2026 年 7 月 31 日
+- 时长：5–15 秒（最高 15s）
+- 分辨率：最高 2K，24fps
+- 音频：原生双声道，画面与声音一次生成
+- 参考输入：最多 9 张参考图 / 3 段参考视频 / 3 段参考音频
+- 语音：Speech 2.8 HD：40+ 语种、300+ 音色、10 秒克隆
+- 简介：全模态生成模型：文本、图像、视频、声音统一理解，直接输出带原生双声道的 15 秒 2K 视频。
+- 常见问题：
+  - Q：H3 最长能生成多久？ A：单条最高 15 秒、2K 分辨率，原生双声道音频随画面一起产出。
+  - Q：生成失败会扣费吗？ A：多数平台按成功出片或按次计费，接入前确认规则；用中转的用量统计可以盯住失败率。
+  - Q：和 Seedance 比怎么选？ A：H3 胜在全模态统一理解与音频同步；Seedance 在 4K / 多镜头叙事与更长时长上更强，按项目需求选。
+
+### SD 2.5 480p
+- 页面：https://catrouter-net.github.io/catrouter-hub/models/sd-2-5-480p/
+- 模型 ID：`sd-2-5-480p` ｜ 厂商：字节跳动 Seed（Seedance 2.5） ｜ 类型：视频
+- 基础模型：Seedance 2.5（2026 年 8 月上线）
+- 时长：最长 30 秒（支持 Auto）
+- 分辨率档：480p / 720p / 1080p，本档为 480p
+- 参考集：最多 30 张图 / 10 段视频 / 10 段音频
+- 音频：原生音频，随画面同步生成
+- 适合：快速预览、概念验证、社媒竖屏
+- 简介：Seedance 2.5 的 480p 档：30 秒连续镜头、超大参考集，成本最低的快速出片通道。
+- 常见问题：
+  - Q：480p 能用吗？ A：做试稿、分镜验证、社媒竖屏完全够用，成片交付再升档。
+  - Q：30 秒长镜头怎么保证不崩？ A：固定角色参考图与首帧，分段续接时锁住运镜描述，比一次拉满更稳。
+  - Q：为什么建议先 480p？ A：同样一次试错，480p 的单价最低，能把迭代次数提上去。
+
+## 横向对比页
+### GPT-6.3 Astra vs Claude Opus 5.6
+- 页面：https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-3-astra-vs-claude-opus-5-6/
+- 摘要：两款都是 2026 年 12 月发布的新旗舰。Opus 5.6 价格只有 GPT-6.3 Astra 的一半，AA 智能指数 v5.1 更高；GPT-6.3 Astra 多了原生音视频理解与 Persistent mode。下面把能核对的数字摆在一起。
+- Q：GPT-6.3 Astra 和 Claude Opus 5.6 哪个便宜？ A：Claude Opus 5.6 便宜一半：输入 $4 / 输出 $20 每百万 token，GPT-6.3 Astra 是 $8 / $40；缓存输入分别是 $0.20 和 $0.40，Batch 半价只有 Opus 5.6 明确给出（$2 / $10）。
+- Q：Claude Opus 5.6 和 GPT-6.3 Astra 跑分谁高？ A：Terminal-Bench 4.1 上 Opus 5.6 是 73.0%，GPT-6.3 Astra 是 67.3%；Terminal-Bench-Science 0.1 两者接近（79.3% 对 78.9%）。AA 智能指数按 v5.1 同口径 Opus 5.6 为 65，GPT-6.3 Astra 为 61。
+- Q：GPT-6.3 Astra 有什么 Opus 5.6 没有的能力？ A：两项：原生音视频理解（音频、视频可直接作为输入，走 Responses API）和 Persistent mode（单请求连续工作数小时到一天，在 Codex 和 Responses API 提供）。Opus 5.6 目前是文本 + 图像输入，不直接生成图片或视频。
+- Q：这两个模型能用一个 API Key 调吗？ A：能。CatRouter 的 OpenAI 兼容入口是 https://catrouter.net/v1，Anthropic 原生协议入口是 https://catrouter.net，同一把 Key 换 model 字段即可切换。
+
+### GPT-6.3 Astra vs Claude Fable 5.2
+- 页面：https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-3-astra-vs-claude-fable-5-2/
+- 摘要：两款标准价完全一样（$8 输入 / $40 输出），能力也在同一档。真正的差别在单任务成本、上下文上限、多模态输入，以及 Fable 5.2 三处一碰就 400 的接入限制。
+- Q：GPT-6.3 Astra 和 Claude Fable 5.2 价格一样吗？ A：标准价一样：都是输入 $8 / 输出 $40 每百万 token。但单任务成本差很多：Terminal-Bench 4.1 上 GPT-6.3 Astra 为 $4.40 / 任务，Fable 5.2 为 $49.98 / 任务。
+- Q：Claude Fable 5.2 为什么一调用就 400？ A：三个常见原因：传了 temperature / top_p / top_k；显式关闭 thinking；使用强制工具调用（tool_choice 为 any 或 tool）。这三样 Fable 5.2 都不支持。
+- Q：GPT-6.3 Astra 和 Claude Fable 5.2 怎么选？ A：要单任务成本低、原生音视频理解或 Persistent mode 选 GPT-6.3 Astra；要做长程多步 Agent、多步深研、图表文档理解或机器人控制仿真，且能接受单价相同但 token 消耗更高，选 Claude Fable 5.2。
+
+### Claude Sonnet 5.6 vs Opus 5.6
+- 页面：https://catrouter-net.github.io/catrouter-hub/compare/claude-sonnet-5-6-vs-claude-opus-5-6/
+- 摘要：Sonnet 5.6 和 Opus 5.6 都是 2026 年 12 月 21 日发布，价格差一倍（$2/$10 对 $4/$20），上下文都是 100 万。Sonnet 5.6 已默认部署到 Claude 免费版；多数任务默认用它，卡住了再升 Opus。
+- Q：Claude Sonnet 5.6 和 Opus 5.6 差多少钱？ A：Opus 5.6 单价是 Sonnet 5.6 的两倍：输入 $4 / 输出 $20 对 $2 / $10，缓存读取 $0.20 对 $0.10，Batch 半价同步。
+- Q：Claude Sonnet 5.6 和 Opus 5.6 怎么选？ A：默认用 Sonnet 5.6（$2 / $10）；只有长程自主编码、密集文档、视觉与 3D、安全研究这类卡在能力上限的任务再升 Opus 5.6（$4 / $20）。
+- Q：Sonnet 5.6 比 Opus 5.6 弱多少？ A：AA 智能指数 v5.1 为 59 对 65；FrontierCode 2.0 52.1% 对 57.6%；Terminal-Bench 4.1 67.9% 对 73.0%；BenchCAD 2.1 82.0% 对 91.4%；两页引用的口径一致，可以直接对照。
+
+### GPT-6.2 Sol vs GPT-6.3 Astra
+- 页面：https://catrouter-net.github.io/catrouter-hub/compare/gpt-6-2-sol-vs-gpt-6-3-astra/
+- 摘要：两款都是 105 万 token 上下文，但定位完全不同：6.2 Sol 是 6.2 一代的效率款（$2 / $10），6.3 Astra 是 12 月的新旗舰（$8 / $40）。价差 4 倍，不是替代关系。
+- Q：GPT-6.2 Sol 和 GPT-6.3 Astra 怎么选？ A：放量、日常用 6.2 Sol（$2 / $10）；最难的专业活与长程任务用 6.3 Astra（$8 / $40）。两者定位不同，不是替代关系。
+- Q：GPT-6.3 Astra 比 GPT-6.2 Sol 强多少？ A：按页面已公布口径：GPT-6.2 Sol 的编程只比 6.2 一代旗舰 Astra 低 0.5 分（FrontierCode 2.0），并为 6.2 Sol 的 $2 / $10 价格档；6.3 Astra 的增量是原生音视频理解、Persistent mode 与快 25% 的速度。
+- Q：GPT-6.2 Sol 贵吗？ A：不贵。与 GPT-6.1 Sol 同价（输入 $2 / 输出 $10，缓存输入 $0.10），是 6.2 一代的效率款，也是 6.3 Astra 价格的 1/4。
+
